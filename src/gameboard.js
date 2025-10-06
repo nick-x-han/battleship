@@ -15,32 +15,36 @@ export default class Gameboard {
         return this.grid;
     }
 
-    #validateCoordinate() {
-
+    #validatePlacement(squares) {
+        return squares.every(square => {
+            let [x, y] = square;
+            
+        })
     }
 
-    #addShip(x1, y1, x2, y2) {
-        let length = Math.max(Math.abs(x1 - x2), Math.abs(y1 - y2)) + 1;
-        let ship = new Ship(length);
-        ship.vertical = false;
-        if (x1 === x2) ship.vertical = true;
-        this.ships.push(ship);
-        return ship;
+    #getSquares(start, length, vertical) {
+        let [x, y] = start;
+        let coords = [];
+
     }
 
     //the DOM will have visuals of each boat. a visual of a 2 length when placed on the board will call placeShip with positions based on where the visual boat is. This also means no rotate function is needed, and in fact the DOM will have something like that.
-    placeShip(pos1, pos2) {
-        let [x1, y1] = pos1;
-        let [x2, y2] = pos2;
-        let ship = this.#addShip(x1, y1, x2, y2);
+    //not sure whether to use length or positon[]; the former seems very good for the DOM. GOING WITH LENGTH b/c better guarantees that a diagonal boat isn't possible
+    //either way, the DOM will correspond to the underlying board. when the visual boat is "placed", placeShip is called. each square corresponds to a specific point in the grid. 
+    placeShip(pos, length, vertical=false) {
+        let [x, y] = pos;
+        let ship = new Ship(length);
+        ship.vertical = vertical;
+        this.ships.push(ship);
         let shipIndex = this.ships.length - 1;
-        for (let i = 0; i < ship.length; i++) {
-            if (ship.vertical) this.grid[x1][y1 + i] = shipIndex;
-            else this.grid[x1 + i][y1] = shipIndex;
+        for (let i = 0; i < length; i++) {
+            if (ship.vertical) this.grid[x][y + i] = shipIndex;
+            else this.grid[x + i][y] = shipIndex;
         }
         return true;
     }
 
+    //instead of moveship, what if the DOM only actually places ships when the game starts, and just make DOM objects unable to overlap? OR the DOM doesn't check for overlap or out of bounds (partial out of bounds since it SHOULDN"T be possible to be fully out of bounds and place a dom objecg obviosuly), and you have a validate board button? THEN try to create a new board on every validateBoard
     moveShip(index, pos1, pos2) {
         
     }
