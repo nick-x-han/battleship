@@ -28,7 +28,7 @@ export default class Gameboard {
     #validatePlacement(squares) {
         return squares.every(square => {
             let [x, y] = square;
-            return x >= 0 && x < GRID_SIZE && this.grid[x][y] === -1;
+            return x >= 0 && x < GRID_SIZE && this.grid[x][y] === null;
         })
     }
 
@@ -65,8 +65,26 @@ export default class Gameboard {
         return ship;
     }
 
-    //instead of moveship, what if the DOM only actually places ships when the game starts, and just make DOM objects unable to overlap? OR the DOM doesn't check for overlap or out of bounds (partial out of bounds since it SHOULDN"T be possible to be fully out of bounds and place a dom objecg obviosuly), and you have a validate board button? THEN try to create a new board on every validateBoard
-    moveShip(index, pos1, pos2) {
+    receiveAttack(coord) {
+        let [x, y] = coord;
+        let coordValue = this.grid[x][y];
+        //can't hit a ship twice in the same spot, as that part of the ship is gone. NEED TO DIFFERENTIATE HITS AND MISSES
+        if (coordValue === "hit") return;
+        if (coordValue >= 0) {
+            this.ships[coordValue].hit();
+            this.grid[x][y] = "hit";
+        }
+        else {
+            this.grid[x][y] = "miss";
+        }
 
+        //if null, missed; if -1, illegal to hit same spot twice
+        return coordValue;
     }
+
+    allShipsSunk() {
+        return this.ships.every(ship => ship.isSunk());
+    }
+
+    //instead of moveship, what if the DOM only actually places ships when the game starts, and just make DOM objects unable to overlap? OR the DOM doesn't check for overlap or out of bounds (partial out of bounds since it SHOULDN"T be possible to be fully out of bounds and place a dom objecg obviosuly), and you have a validate board button? THEN try to create a new board on every validateBoard
 }

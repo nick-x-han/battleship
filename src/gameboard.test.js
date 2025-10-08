@@ -49,10 +49,56 @@ describe("Gameboard", () => {
     })
 
     test("throws error when getting nonexistent ship", () => {
-        expect(board.getShip(0)).toThrow("There is no ship at index 0.null");
+        expect(() => board.getShip(0)).toThrow("There is no ship at index 0.");
     })
 
     test("board can send hit information to ships", () => {
+        let ship = board.placeShip([0, 0], 2);
+        ship.hit = jest.fn();
+        board.receiveAttack([0, 0]);
+        expect(ship.hit).toHaveBeenCalled();
+    })
+
+    test("hitting an already hit part of the ship will not trigger ship.hit() twice", () => {
+        let ship = board.placeShip([0, 0], 2);
+        ship.hit = jest.fn();
+        board.receiveAttack([0, 0]);
+        board.receiveAttack([0, 0]);
+        expect(ship.hit).toHaveBeenCalledTimes(1);
+    }) 
+
+    test("hitting a ship twice triggers ship.hit() twice", () => {
+        let ship = board.placeShip([0, 0], 2);
+        ship.hit = jest.fn();
+        board.receiveAttack([0, 0]);
+        board.receiveAttack([1, 0]);
+        expect(ship.hit).toHaveBeenCalledTimes(2);
+    })
+
+    test("allShipsSunk() returns true when all ships are sunk", () => {
+        let ship1 = board.placeShip([0, 0], 2);
+        let ship2 = board.placeShip([1, 5], 3, true);
+        ship1.hit();
+        ship1.hit();
+        ship2.hit();
+        ship2.hit();
+        ship2.hit();
+        expect(board.allShipsSunk()).toBe(true);
+    })
+
+    test("allShipsSunk() returns false when ships remain", () => {
+        let ship1 = board.placeShip([0, 0], 2);
+        let ship2 = board.placeShip([1, 5], 3, true);
+        ship1.hit();
+        ship1.hit();
+        ship2.hit();
+        ship2.hit();
+        expect(board.allShipsSunk()).toBe(false);
+    })
+
+    test("empty squares: null, hits, miss", () => {
+        let ship1 = board.placeShip([0, 0], 2);
+        board.receiveAttack([0, 0]);
         
     })
 })
