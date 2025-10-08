@@ -68,9 +68,10 @@ export default class Gameboard {
     receiveAttack(coord) {
         let [x, y] = coord;
         let coordValue = this.grid[x][y];
-        //can't hit a ship twice in the same spot, as that part of the ship is gone. NEED TO DIFFERENTIATE HITS AND MISSES
+
         if (coordValue === "hit") return;
-        if (coordValue >= 0) {
+        //avoids null conversion
+        if (coordValue >= 0 && this.ships[coordValue]) {
             this.ships[coordValue].hit();
             this.grid[x][y] = "hit";
         }

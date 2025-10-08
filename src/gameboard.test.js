@@ -78,27 +78,33 @@ describe("Gameboard", () => {
     test("allShipsSunk() returns true when all ships are sunk", () => {
         let ship1 = board.placeShip([0, 0], 2);
         let ship2 = board.placeShip([1, 5], 3, true);
-        ship1.hit();
-        ship1.hit();
-        ship2.hit();
-        ship2.hit();
-        ship2.hit();
+        board.receiveAttack([0, 0]);
+        board.receiveAttack([1, 0]);
+        board.receiveAttack([1, 5]);
+        board.receiveAttack([1, 6]);
+        board.receiveAttack([1, 7]);
         expect(board.allShipsSunk()).toBe(true);
     })
 
     test("allShipsSunk() returns false when ships remain", () => {
         let ship1 = board.placeShip([0, 0], 2);
         let ship2 = board.placeShip([1, 5], 3, true);
-        ship1.hit();
-        ship1.hit();
-        ship2.hit();
-        ship2.hit();
+        board.receiveAttack([0, 0]);
+        board.receiveAttack([1, 0]);
+        board.receiveAttack([1, 5]);
+        board.receiveAttack([1, 6]);
+        board.receiveAttack([1, 6]);
         expect(board.allShipsSunk()).toBe(false);
     })
 
-    test("empty squares: null, hits, miss", () => {
-        let ship1 = board.placeShip([0, 0], 2);
+    test("a square with a boat on it being hit changes its value to 'hit'", () => {
+        board.placeShip([0, 0], 2);
         board.receiveAttack([0, 0]);
-        
+        expect(grid[0][0]).toBe("hit");
+    })
+
+    test("an empty square being hit changes its value to 'miss'", () => {
+        board.receiveAttack([0, 0]);
+        expect(grid[0][0]).toBe("miss");
     })
 })
