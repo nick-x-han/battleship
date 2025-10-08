@@ -45,8 +45,6 @@ export default class Gameboard {
         return coords;
     }
 
-    //the DOM will have visuals of each boat. a visual of a 2 length when placed on the board will call placeShip with positions based on where the visual boat is. This also means no rotate function is needed, and in fact the DOM will have something like that.
-    //not sure whether to use length or positon[]; the former seems very good for the DOM. GOING WITH LENGTH b/c better guarantees that a diagonal boat isn't possible
     //either way, the DOM will correspond to the underlying board. when the visual boat is "placed", placeShip is called. each square corresponds to a specific point in the grid. 
     //FOR COLLISIONS, use -1 for hit points and null for unused points
     placeShip(start, length, vertical = false) {
@@ -79,7 +77,6 @@ export default class Gameboard {
             this.grid[x][y] = "miss";
         }
 
-        //if null, missed; if -1, illegal to hit same spot twice
         return coordValue;
     }
 
